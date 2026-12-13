@@ -1,0 +1,29 @@
+# virtualenvs
+.venv/
+venv/
+env/
+
+# python bytecode / caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# local configuration (never commit real credentials)
+.env
+.env.local
+
+# local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# generated media and probe scratch files (tests synthesise audio at run time)
+*.mp3
+*.m4a
+*.wav
+tmp/
+media/
+probe-tmp/

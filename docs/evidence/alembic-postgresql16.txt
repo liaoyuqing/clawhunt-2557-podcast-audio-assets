@@ -1,0 +1,14 @@
+$ DATABASE_URL=<postgresql16> alembic downgrade base
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 0002_sha256_unique -> 0001_audio_assets, Unique content digest for ready and in-flight assets.
+INFO  [alembic.runtime.migration] Running downgrade 0001_audio_assets -> , create audio_assets
+$ DATABASE_URL=<postgresql16> alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_audio_assets, create audio_assets
+INFO  [alembic.runtime.migration] Running upgrade 0001_audio_assets -> 0002_sha256_unique, Unique content digest for ready and in-flight assets.
+$ DATABASE_URL=<postgresql16> alembic current
+0002_sha256_unique (head)
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.

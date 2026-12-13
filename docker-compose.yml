@@ -1,0 +1,45 @@
+name: podcast-audio-assets
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: podcast
+      POSTGRES_PASSWORD: podcast
+      POSTGRES_DB: podcast
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U podcast -d podcast"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  object-storage:
+    # Objective: an S3 compatible bucket reachable inside this compose network.
+    # The reference implementation of this stack is MinIO; the image below is
+    # the same server published under a community maintained repository because
+    # the upstream open source distribution channel was retired. Swap the image
+    # for your own MinIO build (or the customer bucket) without changing code:
+    # only S3_ENDPOINT_URL / S3_BUCKET / S3_ACCESS_KEY / S3_SECRET_KEY matter.
+    image: pgsty/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: podcast-storage
+      MINIO_ROOT_PASSWORD: podcast-storage-secret
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - objectdata:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  pgdata:
+  objectdata:

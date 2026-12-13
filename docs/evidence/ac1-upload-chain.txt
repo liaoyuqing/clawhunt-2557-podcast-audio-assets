@@ -1,0 +1,13 @@
+$ python -m scripts.verify_chain --seconds 180
+{
+  "asset_id": "3ec3bfba-b673-4f03-a56d-324082862023",
+  "bitrate_kbps": 128,
+  "delta_sec": 0.0,
+  "duration_sec_api": 180.0,
+  "duration_sec_ffprobe": 180.0,
+  "sample_rate": 44100,
+  "sha256": "a2afe00e882dae34a03438c653a7c8f460c435e31849b77d3f912dfc88f43197",
+  "size_bytes": 2881035,
+  "status": "ready",
+  "storage_key": "podcast/audio/2026/12/3ec3bfba-b673-4f03-a56d-324082862023.mp3"
+}
